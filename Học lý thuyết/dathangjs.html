@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form đặt hàng đơn giản</title>
+</head>
+<style>
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(to bottom right, #ffffff, #7bd7fe);
+    }
+    .container {
+        width: 400px;
+        height: 400px;
+        margin: 150px auto;
+        border-radius: 20px;
+        border: 1px solid black;
+        text-align: center;
+        margin-left: auto;
+        background-color: white;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        padding: 20px;
+    }
+</style>
+<body><body>
+    <div class="container">
+        <h1 style="text-align: center; color: blue; font-size: 20;">ĐẶT HÀNG</h1>
+        <form name="frm1" onsubmit="return Checkform()">
+            <table name="tbl1">
+                <tr>
+                    <td>Tên sản phẩm</td>
+                    <td><input type="text" name="tensp"></td>
+                </tr>
+                <tr>
+                    <td>Kích thước</td>
+                    <td>
+                        <select name="Size">
+                            <option value="0">Chọn kích thước</option>
+                            <option value="1">S</option>
+                            <option value="2">M</option>
+                            <option value="3">L</option>
+                            <option value="4">XL</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Đơn giá</td>
+                    <td><input type="text" name="DonGia"></td>
+                </tr>
+                <tr>
+                    <td>Vận chuyển</td>
+                    <td>
+                        <span>
+                            <input type="radio" name="VanChuyen" value="0" checked onclick="phivc(0)">Nội thành
+                            <input type="radio" name="VanChuyen" value="1" onclick="phivc(1)">Ngoại thành
+                        </span>
+                    </td>
+                </tr>
+                <tr >
+                    <td id="1">Phí ship</td>
+                    <td><input type="text" name="PhiShip" id="PhiShip"></td>
+                </tr>
+                <tr>
+                    <td>Địa chỉ</td>
+                    <td> <textarea rows="6" cols="20" name="txtGhiChu" resize="none"></textarea></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><input type="submit" value="Đặt hàng" class="button" ></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+    <script>
+        document.getElementById("PhiShip").style.display="none";
+         document.getElementById("1").style.display="none";
+        function phivc(x)
+        {
+            if (x==0)
+        {
+            document.getElementById("1").style.display="none";
+            document.getElementById("PhiShip").style.display="none";
+        }
+              
+            else
+        {
+            document.getElementById("PhiShip").style.display="block";
+            document.getElementById("1").style.display="block";
+            document.getElementById("PhiShip").value=30000;          
+           
+        }
+             
+
+        }
+        function Checkform(){
+            var ten_sp =document.forms["frm1"]["tensp"] ;
+            if (ten_sp.value==""){
+                alert("Tên sp không được để trống");
+                ten_sp.focus();
+                return false;
+            }
+
+            var kich_thuoc=document.forms["frm1"]["Size"] ;
+            if (kich_thuoc.value==0){
+                alert("Phải chọn kích thước sp");
+                kich_thuoc.focus();
+                return false; 
+            }
+
+            var Don_Gia=document.forms["frm1"]["DonGia"] ;
+            if (Don_Gia.value <= 0){
+                alert("Đơn giá phải lớn hơn 0");
+                Don_Gia.focus();
+                return false; 
+            }
+
+            alert ("Du lieu hop le");
+
+            return true;
+        }
+    </script>
+</body>
+</html>

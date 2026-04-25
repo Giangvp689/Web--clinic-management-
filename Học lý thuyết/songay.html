@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinh so ngay theo thang</title>
+</head>
+    <style>
+        #yearHide{
+            display: none;
+        }
+    </style>
+<body>
+    <h1>Tính số ngày theo tháng</h1>
+    Nhập tháng:
+    <input type="number" id="thang" min="1" max="12" oninput="checkMonth()"> <br>
+    <div id="yearHide">
+        Nhập năm:
+        <input type="number" name="nam" id="nam" min="1"> <br>
+    </div>
+    <button onclick="tinhSoNgay()">Tính</button>
+    <div id="result" style="color: red; font-size: 20px;"></div>
+</body>
+<script>
+    function checkMonth(){
+        var thang = parseInt(document.getElementById("thang").value);
+        var yearDiv = document.getElementById("yearHide");
+        if(thang === 2){
+            yearDiv.style.display = "block";
+        } else {
+            yearDiv.style.display = "none";
+        }
+    }
+    function tinhSoNgay(){
+        var tha = thang.value;
+        var nam = parseInt(document.getElementById("nam").value);
+        var soNgay;
+
+        switch(tha){
+            case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+                soNgay = 31;
+                break;
+            case 4: case 6: case 9: case 11:
+                soNgay = 30;
+                break;
+            case 2:
+                if((nam % 4 === 0 && nam % 100 !== 0) || (nam % 400 === 0)){
+                    soNgay = 29; // Năm nhuận
+                } else {
+                    soNgay = 28; // Năm không nhuận
+                }
+                break;
+            default:
+                alert("Tháng không hợp lệ! Vui lòng nhập tháng từ 1 đến 12.");
+                return;
+        }
+        result.innerHTML = "Tháng " + thang + " có " + soNgay + " ngày.";
+    }
+</script>
+</html>

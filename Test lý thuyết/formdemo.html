@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bộ Form Demo</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    width: 400px;
+    background: white;
+    padding: 25px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  h2 {
+    color: #333;
+    margin-bottom: 15px;
+  }
+
+  select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    transition: border 0.2s;
+  }
+
+  input:focus, textarea:focus {
+    border-color: #66a6ff;
+    outline: none;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+
+  /* Nút theo từng form */
+  .btn-login { background: linear-gradient(45deg, #4facfe, #00f2fe); }
+  .btn-register { background: linear-gradient(45deg, #43e97b, #38f9d7); }
+  .btn-contact { background: linear-gradient(45deg, #ff9a9e, #fad0c4); }
+  .btn-order { background: linear-gradient(45deg, #f6d365, #fda085); }
+  .btn-feedback { background: linear-gradient(45deg, #a18cd1, #fbc2eb); }
+
+  /* Hiệu ứng ẩn/hiện form */
+  .form {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  .active {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🧾 Bộ Form Web</h2>
+
+  <select id="formSelector" onchange="switchForm()">
+    <option value="login">Đăng nhập</option>
+    <option value="register">Đăng ký</option>
+    <option value="contact">Liên hệ</option>
+    <option value="order">Đặt hàng</option>
+    <option value="feedback">Phản hồi</option>
+  </select>
+
+  <!-- Form đăng nhập -->
+  <div id="login" class="form active">
+    <input type="text" placeholder="Tên đăng nhập">
+    <input type="password" placeholder="Mật khẩu">
+    <button class="btn-login">Đăng nhập</button>
+  </div>
+
+  <!-- Form đăng ký -->
+  <div id="register" class="form">
+    <input type="text" placeholder="Họ và tên">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Mật khẩu">
+    <button class="btn-register">Đăng ký</button>
+  </div>
+
+  <!-- Form liên hệ -->
+  <div id="contact" class="form">
+    <input type="text" placeholder="Tên của bạn">
+    <input type="email" placeholder="Email">
+    <textarea rows="4" placeholder="Nội dung liên hệ"></textarea>
+    <button class="btn-contact">Gửi liên hệ</button>
+  </div>
+
+  <!-- Form đặt hàng -->
+  <div id="order" class="form">
+    <input type="text" placeholder="Tên sản phẩm">
+    <input type="number" placeholder="Số lượng" min="1">
+    <input type="text" placeholder="Địa chỉ giao hàng">
+    <button class="btn-order">Xác nhận đặt</button>
+  </div>
+
+  <!-- Form phản hồi -->
+  <div id="feedback" class="form">
+    <input type="text" id="fb_name" placeholder="Tên của bạn">
+    <textarea id="fb_message" rows="4" placeholder="Góp ý của bạn"></textarea>
+    <button class="btn-feedback" onclick="sendFeedback()">Gửi phản hồi</button>
+  </div>
+</div>
+
+<script>
+function switchForm() {
+  const forms = document.querySelectorAll('.form');
+  forms.forEach(f => f.classList.remove('active'));
+  const selected = document.getElementById('formSelector').value;
+  document.getElementById(selected).classList.add('active');
+}
+
+function sendFeedback() {
+  const name = document.getElementById("fb_name").value;
+  const msg = document.getElementById("fb_message").value;
+  if(name && msg) {
+    alert(`💌 Cảm ơn ${name} đã gửi phản hồi!`);
+    document.getElementById("fb_name").value = '';
+    document.getElementById("fb_message").value = '';
+  } else {
+    alert("⚠️ Vui lòng nhập đầy đủ thông tin!");
+  }
+}
+</script>
+
+</body>
+</html>

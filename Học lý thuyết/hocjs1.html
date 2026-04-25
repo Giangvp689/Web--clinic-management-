@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+    <style>
+        .container {
+            jusstify-content: center;
+            width: 800px;
+            margin: 0 auto;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="title_ID" name="title_Name"> Chương 1: HTML & CSS</h1>
+        <p class="mota">Đoạn văn bản số 1</p>
+        <p class="mota">Đoạn văn bản số 2</p>
+        <br>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3bH4QF9TsjjlqXbDhcQ2htXe2dBLGuPg1Dg&s" id="img1" style="width: auto;" alt="Placeholder Image">
+        
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBe3aCKZdDJfdiCwyZCfUUXyuyC2nAd44ouw&s" id="img2" style="width: auto;display: none;"  alt="Khong co gia">
+        <br>
+        <button onclick="Next()" >Next</button>
+        <button onclick="Back()"> Back</button>
+    </div>
+</body>
+    <script>
+        function Next(){
+            
+            var tieude = document.getElementById("title_ID");
+            tieude.style.color = "red";
+            tieude.textContent = "Chương 2: Học JavaScript";
+            var imgElement1 = document.getElementById("img1");
+            var imgElement2 = document.getElementById("img2");
+            imgElement1.style.display = "none";
+            imgElement2.style.display = "block";
+            
+        }
+        function Back(){
+            var tieude = document.getElementById("title_ID");
+            tieude.style.color = "black";
+            tieude.textContent = "Chương 1: HTML & CSS";
+            var imgElement1 = document.getElementById("img1");
+            var imgElement2 = document.getElementById("img2");
+            imgElement1.style.display = "block";
+            imgElement2.style.display = "none";
+        }
+    </script>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Di chuột để đổi hình nhé</h2>
+    <img id="hinhanh" src="https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1Mk0ky.img?w=640&h=427&m=6" alt="Mô tả hình ảnh"
+    onmouseover="doihinh('https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1MjV98.img?w=508&h=278&m=6')"
+    onmouseout="doihinh('https://th.bing.com/th?id=ORMS.4b2fb48ea9f4d5180b4f0f9e32781179&pid=Wdp&w=300&h=156&qlt=90&c=1&rs=1&dpr=1.25&p=0')">
+    <script>
+        function doihinh(src) {
+            document.getElementById('hinhanh').src = src;
+        }
+    </script>
+</body>
+</html>

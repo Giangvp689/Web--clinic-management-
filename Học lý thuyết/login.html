@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form Đăng nhập - Hiệu ứng</title>
+  <style>
+    :root{
+      --bg1:#0f172a; /* night */
+      --bg2:#071236;
+      --card:#0b1220cc;
+      --accent:#6ee7b7;
+      --accent-2:#60a5fa;
+      --glass: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.7);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* animated gradient background */
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center; background: radial-gradient(1000px 500px at 10% 10%, rgba(96,165,250,0.06), transparent), radial-gradient(900px 450px at 90% 90%, rgba(110,231,183,0.04), transparent), linear-gradient(135deg,var(--bg1), var(--bg2));
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      overflow:hidden;
+    }
+
+    /* subtle moving overlay */
+    .bg-anim{
+      position:fixed; inset:0; pointer-events:none;
+      background: conic-gradient(from 120deg at 50% 50%, rgba(96,165,250,0.03), transparent 30%, rgba(110,231,183,0.03));
+      animation: spin 20s linear infinite;
+      mix-blend-mode: screen;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg);} }
+
+    /* card */
+    .card{
+      width:min(420px,92vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px; padding:26px; box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      backdrop-filter: blur(8px) saturate(120%);
+      transform-style:preserve-3d; transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid rgba(255,255,255,0.04);
+      position:relative;
+    }
+
+    .card:hover{ box-shadow: 0 18px 40px rgba(2,6,23,0.75); }
+
+    .logo{ font-weight:700; letter-spacing:0.2px; font-size:20px; display:flex; gap:10px; align-items:center; margin-bottom:18px;}
+    .logo .dot{ width:10px; height:10px; border-radius:50%; background:linear-gradient(90deg,var(--accent), var(--accent-2)); box-shadow: 0 4px 14px rgba(99,102,241,0.12); }
+
+    p.lead{ margin:0 0 12px 0; color:var(--muted); font-size:14px; }
+
+    form{ display:flex; flex-direction:column; gap:14px; }
+
+    /* input group */
+    .field{
+      position:relative; display:block;
+    }
+    input[type="text"], input[type="password"]{
+      width:100%; padding:14px 14px 14px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.05);
+      outline:none; background: linear-gradient(180deg, rgba(255,255,255,0.012), transparent);
+      color:inherit; font-size:15px;
+      transition: box-shadow .18s ease, border-color .18s ease, transform .12s ease;
+    }
+    input::placeholder{ color:transparent; }
+
+    /* floating label */
+    label.floating{
+      position:absolute; left:14px; top:14px; pointer-events:none; color:rgba(255,255,255,0.6); font-size:14px; transition: transform .15s ease, font-size .15s ease, top .15s ease, color .15s ease;
+      transform-origin:left top;
+    }
+    .field.focused label.floating,
+    .field.filled label.floating{
+      transform:translateY(-42%) scale(.86); top:7px; color:var(--accent-2);
+    }
+
+    /* underline effect */
+    .underline{
+      position:absolute; left:0; right:0; bottom:0; height:3px; border-radius:6px; overflow:hidden; pointer-events:none;
+    }
+    .underline .bar{
+      position:absolute; left:50%; transform:translateX(-50%) scaleX(0); transform-origin:center; top:0; height:100%; background: linear-gradient(90deg,var(--accent),var(--accent-2)); transition: transform .25s cubic-bezier(.2,.9,.2,1);
+    }
+    .field.focused .underline .bar{ transform:translateX(-50%) scaleX(1); }
+
+    /* extra controls */
+    .actions{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:4px; }
+    .remember{ font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:center; }
+    .link{ font-size:13px; color:var(--accent-2); text-decoration:none; }
+
+    /* submit */
+    .btn{
+      position:relative; overflow:hidden; border:0; padding:12px 16px; border-radius:10px; font-weight:600; cursor:pointer; font-size:15px; background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#04263a; box-shadow: 0 8px 24px rgba(86,121,217,0.12);
+    }
+    .btn:active{ transform:translateY(1px); }
+
+    /* ripple */
+    .ripple{ position:absolute; border-radius:50%; transform:scale(0); opacity:0.7; pointer-events:none; }
+
+    /* footer */
+    .foot{ margin-top:12px; font-size:13px; color:var(--muted); text-align:center; }
+
+    /* small responsive */
+    @media (max-width:420px){ .card{ padding:18px; border-radius:14px;} }
+
+    /* decorative corners */
+    .corner{ position:absolute; width:220px; height:220px; border-radius:50%; filter:blur(60px); opacity:0.06; }
+    .corner.c1{ right:-40px; top:-40px; background:linear-gradient(90deg,var(--accent),transparent); }
+    .corner.c2{ left:-50px; bottom:-30px; background:linear-gradient(90deg,transparent,var(--accent-2)); }
+
+    /* subtle focus glow */
+    input:focus{ box-shadow:0 6px 22px rgba(92,120,255,0.06); border-color: rgba(96,165,250,0.28); }
+
+  </style>
+</head>
+<body>
+  <div class="bg-anim" aria-hidden="true"></div>
+
+  <div class="card" id="card" role="region" aria-label="Form đăng nhập">
+    <div class="corner c1" aria-hidden="true"></div>
+    <div class="corner c2" aria-hidden="true"></div>
+
+    <div class="logo"><div class="dot" aria-hidden="true"></div> <div>MyApp</div></div>
+    <p class="lead">Xin chào! Đăng nhập để tiếp tục.</p>
+
+    <form id="loginForm" action="#" onsubmit="return false;" novalidate>
+      <div class="field" data-field="username">
+        <input id="username" type="text" autocomplete="username" placeholder="Tên đăng nhập" />
+        <label class="floating" for="username">Tên đăng nhập</label>
+        <div class="underline" aria-hidden="true"><div class="bar"></div></div>
+      </div>
+
+      <div class="field" data-field="password">
+        <input id="password" type="password" autocomplete="current-password" placeholder="Mật khẩu" />
+        <label class="floating" for="password">Mật khẩu</label>
+        <div class="underline" aria-hidden="true"><div class="bar"></div></div>
+      </div>
+
+      <div class="actions">
+        <label class="remember"><input type="checkbox" aria-label="Ghi nhớ" /> Ghi nhớ</label>
+        <a class="link" href="#" onclick="event.preventDefault();">Quên mật khẩu?</a>
+      </div>
+
+      <button class="btn" id="btnLogin" aria-label="Đăng nhập">Đăng nhập</button>
+    </form>
+
+    <div class="foot">Chưa có tài khoản? <a class="link" href="#" onclick="event.preventDefault();">Đăng ký</a></div>
+  </div>
+
+  <script>
+    // JS chỉ phục vụ cho hiệu ứng giao diện (không xử lý dữ liệu)
+    (function(){
+      const card = document.getElementById('card');
+      const fields = document.querySelectorAll('.field');
+      const btn = document.getElementById('btnLogin');
+
+      // Floating labels: add 'focused' class on focus or if filled
+      fields.forEach(f => {
+        const input = f.querySelector('input');
+        const update = () => {
+          if (input.value.trim() !== '') f.classList.add('filled');
+          else f.classList.remove('filled');
+        };
+        input.addEventListener('focus', ()=> f.classList.add('focused'));
+        input.addEventListener('blur', ()=> f.classList.remove('focused'));
+        input.addEventListener('input', update);
+        // initialize
+        update();
+      });
+
+      // Card tilt effect based on mouse position (3D parallax)
+      card.addEventListener('mousemove', (e)=>{
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width; // 0..1
+        const y = (e.clientY - rect.top) / rect.height; // 0..1
+        const rx = (y - 0.5) * -8; // rotateX
+        const ry = (x - 0.5) * 12; // rotateY
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.transform = '';
+      });
+
+      // Button ripple effect
+      btn.addEventListener('click', function(e){
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        const size = Math.max(rect.width, rect.height) * 1.8;
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+        ripple.style.background = 'radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.12) 40%, transparent 40%)';
+        btn.appendChild(ripple);
+        // animate
+        ripple.animate([
+          { transform: 'scale(0)', opacity: 0.8 },
+          { transform: 'scale(1)', opacity: 0 },
+        ], { duration: 600, easing: 'cubic-bezier(.2,.9,.2,1)'}).onfinish = ()=> ripple.remove();
+
+        // small press animation for the card to emphasize action (visual only)
+        card.animate([{ transform: card.style.transform }, { transform: card.style.transform + ' translateY(6px)' }, { transform: card.style.transform }], { duration: 320, easing: 'ease-out' });
+      });
+
+      // Accessibility: press Enter on inputs triggers ripple on button for visual feedback
+      document.getElementById('loginForm').addEventListener('keydown', (e)=>{
+        if (e.key === 'Enter'){
+          // find center point for ripple
+          const rect = btn.getBoundingClientRect();
+          const centerEvent = { clientX: rect.left + rect.width/2, clientY: rect.top + rect.height/2 };
+          btn.dispatchEvent(new MouseEvent('click', centerEvent));
+        }
+      });
+
+      // Small decorative floating using CSS variable -- move corners slowly for life (no JS required)
+
+    })();
+  </script>
+</body>
+</html>

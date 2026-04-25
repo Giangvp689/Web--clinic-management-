@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký - Bộ Form Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-page">
+  <div class="login-box">
+    <div class="logo">📝</div>
+    <h2>Tạo tài khoản mới</h2>
+    
+    <input type="text" id="fullname" placeholder="Họ và tên" required />
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="text" id="username" placeholder="Tên đăng nhập" required />
+    <input type="password" id="password" placeholder="Mật khẩu" required />
+    <input type="password" id="confirm" placeholder="Nhập lại mật khẩu" required />
+    
+    <button onclick="register()">Đăng ký</button>
+    
+    <p>Đã có tài khoản? <a href="LoginForm.html">Đăng nhập ngay</a></p>
+  </div>
+
+  <script>
+    function register() {
+      const name = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const confirm = document.getElementById("confirm").value.trim();
+
+      if (!name || !email || !user || !pass || !confirm) {
+        alert("⚠️ Vui lòng nhập đầy đủ thông tin!");
+        return;
+      }
+
+      if (pass !== confirm) {
+        alert("❌ Mật khẩu nhập lại không khớp!");
+        return;
+      }
+
+      alert("✅ Đăng ký thành công!\nBạn có thể đăng nhập ngay bây giờ.");
+      document.body.style.opacity = "0";
+      setTimeout(() => {
+        window.location.href = "LoginForm.html";
+      }, 500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy tính cơ bản</title>
+</head>
+<body>
+    <h1>Máy tính cơ bản</h1>
+    <form>
+        <table>
+            <tr>
+                <td>Nhập số thứ nhất: </td>
+                <td><input type="number" name="so1" id="so1"></td>
+            </tr>
+            <tr>
+                <td>Nhập số thứ hai: </td>
+                <td><input type="number" name="so2" id="so2"></td>
+            </tr>
+            <tr>
+                <td>Chọn phép toán: </td>
+                <td>
+                    <input type="radio" name="pheptinh" value="+" onclick="tinhToan()"> Cộng
+                    <input type="radio" name="pheptinh" value="-" onclick="tinhToan()"> Trừ
+                    <input type="radio" name="pheptinh" value="*" onclick="tinhToan()"> Nhân
+                    <input type="radio" name="pheptinh" value="/" onclick="tinhToan()"> Chia
+                </td>
+            </tr>
+            <tr>
+                <td>Kết quả:</td>
+                <td id="ketqua"> </td>
+            </tr>
+        </table>
+    </form>
+</body>
+<script>
+    function tinhToan(){
+        var so1=document.getElementById("so1").value;
+        var so2=document.getElementById("so2").value;
+        var pheptinhElements = document.getElementsByName("pheptinh");
+        var pheptinh;
+        for (var i = 0; i < pheptinhElements.length; i++) {
+            if (pheptinhElements[i].checked) {
+                pheptinh = pheptinhElements[i].value;
+                break;
+            }
+        }
+        var ketqua;
+
+        switch (pheptinh) {
+            case "+":
+                ketqua = parseFloat(so1) + parseFloat(so2);
+                break;
+            case "-":
+                ketqua = parseFloat(so1) - parseFloat(so2);
+                break;
+            case "*":
+                ketqua = parseFloat(so1) * parseFloat(so2);
+                break;
+            case "/":
+                if (parseFloat(so2) !== 0) {
+                    ketqua = parseFloat(so1) / parseFloat(so2);
+                } else {
+                    alert("Không thể chia cho 0!");
+                    return;
+                }
+                break;
+            default:
+                alert("Vui lòng chọn phép tính!");
+                return;
+        }
+
+        document.getElementById("ketqua").innerText = ketqua;
+    }
+</script>
+</html>

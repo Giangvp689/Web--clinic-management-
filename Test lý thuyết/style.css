@@ -1,0 +1,271 @@
+Reset & Font
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  color: #333;
+}
+
+/* Header */
+header {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+}
+
+header h1 {
+  font-size: 20px;
+  color: #007bff;
+}
+
+nav a {
+  text-decoration: none;
+  color: #555;
+  margin: 0 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+  background: #007bff;
+  color: white;
+}
+
+/* Main content */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 120px);
+}
+
+.intro {
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  max-width: 500px;
+}
+
+.intro h2 {
+  color: #007bff;
+}
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(45deg, #4facfe, #00f2fe);
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: white;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+footer p {
+  margin: 0;
+  color: #777;
+}
+/* 
+   STYLE RIÊNG CHO TRANG LOGIN
+ */
+body.login-page {
+  background: linear-gradient(135deg, #9cd2e2, #5e7897);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.login-box {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  width: 320px;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  color: #4a6071;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  transition: border-color 0.3s;
+  font-size: 15px;
+}
+
+.login-box input:focus {
+  border-color: #4CAF50;
+  outline: none;
+}
+
+.login-box button {
+  width: 100%;
+  background: linear-gradient(45deg, #4CAF50, #81c784);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 0.2s, opacity 0.3s;
+}
+
+.login-box button:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
+}
+
+.login-box p {
+  font-size: 14px;
+  color: #666;
+  margin-top: 15px;
+}
+
+.login-box a {
+  color: #4CAF50;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-box a:hover {
+  text-decoration: underline;
+}
+/* ==========================
+   STYLE CHO TRANG LOGIN ĐẸP HƠN
+   ========================== */
+body.login-page {
+  background: linear-gradient(135deg, #a0c1ff, #89f7fe);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Hộp đăng nhập */
+.login-box {
+  background: rgba(251, 249, 249, 0.95);
+  padding: 45px 40px;
+  border-radius: 25px;
+  box-shadow: 0 35px 25px rgba(0, 0, 0, 0.25);
+  width: 350px;
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+  backdrop-filter: blur(10px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tiêu đề */
+.login-box h2 {
+  margin-bottom: 25px;
+  color: #2a4d7a;
+  font-weight: 600;
+}
+
+/* Input */
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #392bcb;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.login-box input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+  outline: none;
+}
+
+/* Nút */
+.login-box button {
+  width: 100%;
+  background: linear-gradient(45deg, #007bff, #00c6ff);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  margin-top: 5px;
+}
+
+.login-box button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(0, 123, 255, 0.4);
+}
+
+/* Đoạn cuối */
+.login-box p {
+  font-size: 14px;
+  color: #555;
+  margin-top: 20px;
+}
+
+.login-box a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.login-box a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* Logo hoặc icon */
+.login-box .logo {
+  font-size: 45px;
+  color: #007bff;
+  margin-bottom: 10px;
+}

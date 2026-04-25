@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính số ngày của tháng</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e3f2fd;
+            text-align: center;
+            margin-top: 80px;
+        }
+        input {
+            padding: 5px;
+            margin: 5px;
+        }
+        #yearField {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Nhập vào tháng. Tính số ngày của tháng đó</h2>
+
+    Nhập tháng:
+    <input type="number" id="month" min="1" max="12" oninput="checkMonth()" required><br>
+
+    <div id="yearField">
+        Nhập năm:
+        <input type="number" id="year" min="1">
+    </div>
+
+    <button onclick="tinhNgay()">Tính</button>
+    <div id="result" style="margin-top: 20px; color: red; font-weight: bold;"></div>
+
+<script>
+    function checkMonth() {
+        let m = parseInt(document.getElementById("month").value);
+        if (m === 2) {
+            document.getElementById("yearField").style.display = "block";
+        } else {
+            document.getElementById("yearField").style.display = "none";
+        }
+    }
+
+    function tinhNgay() {
+        let month = parseInt(document.getElementById("month").value);
+        let result = document.getElementById("result");
+
+        if (month < 1 || month > 12 || isNaN(month)) {
+            result.innerHTML = "Tháng không hợp lệ!";
+            return;
+        }
+
+        let days;
+        switch (month) {
+            case 2:
+                let year = parseInt(document.getElementById("year").value);
+                if (isNaN(year)) {
+                    result.innerHTML = "Vui lòng nhập năm cho tháng 2!";
+                    return;
+                }
+                days = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0) ? 29 : 28;
+                break;
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                days = 30;
+                break;
+            default:
+                days = 31;
+        }
+
+        result.innerHTML = `Tháng ${month} có ${days} ngày`;
+    }
+</script>
+
+</body>
+</html>

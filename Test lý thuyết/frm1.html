@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biểu Mẫu Khảo Sát</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+
+    .form-container {
+      background-color: rgb(251, 251, 251);
+      border: 4px solid #2da44e;
+      border-radius: 8px;
+      width: 420px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    .form-content {
+      padding: 20px 30px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #000;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    /* Giữ nguyên input mặc định */
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      margin-top: 5px;
+      padding: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: none;
+      height: 50px;
+    }
+
+    .radio-group,
+    .checkbox-group {
+      margin-top: 5px;
+      
+    }
+
+    .radio-group label,
+    .checkbox-group label {
+      font-weight: normal;
+      display: block;
+      margin-top: 5px;
+    }
+
+    button {
+      width: 100%;
+      background-color: #2da44e;
+      border: none;
+      color: white;
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #238636;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <div class="form-content">
+      <h2>BIỂU MẪU KHẢO SÁT</h2>
+      <form>
+        <label>Họ tên</label>
+        <input type="text" placeholder="Nhập tên của bạn">
+
+        <label>Email</label>
+        <input type="email" placeholder="Nhập email của bạn">
+
+        <label>Tuổi</label>
+        <input type="number" placeholder="Nhập tuổi">
+
+        <label>Hiện tại bạn đang là?</label>
+        <select>
+          <option >Học sinh</option>
+          <option >Sinh viên</option>
+          <option >Người đi làm</option>
+          <option >Khác</option>
+        </select>
+
+        <label>Bạn có thích học lập trình không?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="thich" value="Có" checked> Có </label>
+          <label><input type="radio" name="thich" value="Không"> Không</label>
+          <label><input type="radio" name="thich" value="Bình thường"> Bình thường</label>
+        </div>
+
+        <label>Những chủ đề bạn quan tâm? (Có thể chọn nhiều đáp án)</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" value="AI"> Trí tuệ nhân tạo</label>
+          <label><input type="checkbox" value="Security"> Bảo mật thông tin</label>
+          <label><input type="checkbox" value="Web"> Phát triển web</label>
+          <label><input type="checkbox" value="Data"> Khoa học dữ liệu</label>
+        </div>
+
+        <label>Bạn có câu hỏi gì không?</label>
+        <textarea placeholder="Nhập câu hỏi của bạn"></textarea>
+
+        <button type="submit">Gửi</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

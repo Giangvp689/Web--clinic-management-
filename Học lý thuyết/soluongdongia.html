@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính thành tiền</title>
+</head>
+<body>
+    <h2>THÀNH TIỀN</h2>
+    <form name="frm1" onsubmit="return tinhTien()">
+        <table>
+            <tr>
+                <td>Số lượng:</td>
+                <td><input type="number" name="soluong" required></td>
+            </tr>
+            <tr>
+                <td>Đơn giá:</td>
+                <td><input oninput="tinhTien()" type="text" name="dongia" required></td>
+            </tr>
+            <tr>
+                <td>Thành tiền:</td>
+                <td><input type="text" name="thanhtien" style="border: none;" readonly></td>
+            <tr>
+                
+                   
+            </td>
+            </tr>
+        </table>
+    </form>
+
+    <script>
+        function tinhTien() {
+            var soluong = parseFloat(document.frm1.soluong.value);
+            var dongia = parseFloat(document.frm1.dongia.value);
+            var thanhtien = soluong * dongia;
+            document.frm1.thanhtien.value = thanhtien.toFixed(2);
+            return false; 
+        }
+    </script>
+</body>
+</html>

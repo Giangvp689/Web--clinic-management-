@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Tìm thẻ HTML thông qua id</p>
+    <div id="hello"> Chào mừng bạn đến với Học JavaScript</div>
+    <div id="utt">Đại học Công nghệ GTVT</div>
+    <script type="text/JavaScript">
+        var element1 = document.getElementById("hello");
+        var content= element1.innerHTML;
+        alert(content);
+    </script>
+    <br>
+    <br>
+    <br>
+    <p>Tìm thẻ HTML thông qua class</p>
+    <div class="example">Đây là một ví dụ về class</div>
+    <div class="example"> Đât là ví dụ về class thứ 2</div>
+    <script type="text/JavaScript">
+        var element2 = document.getElementsByClassName("example");
+        //Lấy ra nội dung của thẻ HTML thứ 2 có class là example
+        var content2= element2[1].innerHTML;
+        alert(content2);
+    </script>
+    <br>
+    <br>
+    <br>
+    <br>
+    <p>Tìm thẻ HTML thông qua tag name</p>
+    <div class="example3">Đây là một ví dụ về tag name</div>
+    <script type="text/JavaScript">
+        var element3 = document.getElementsByTagName("div");
+        //Lấy ra nội dung của thẻ HTML thứ 5 có tag name là div
+        var content3= element3[4].innerHTML;
+        alert(content3);
+    </script>
+    <br>
+    <br>
+    <br>
+    <p>Tìm các thành phần con trong thành phần HTML </p>
+    <p>Cách 1</p>
+    <div id="parent">
+        Đây là thành phần cha
+        <div class="child">Đây là thành phần con 1</div>
+        <div class="child">Đây là thành phần con 2</div>
+    </div>
+    <script type="text/JavaScript">
+        var parentElement = document.getElementById("parent");
+        var childElements = parentElement.getElementsByClassName("child");
+        //Lấy ra nội dung của thẻ HTML con thứ 1
+        var content4= childElements[0].innerHTML;
+        alert(content4);
+    </script>
+    <br>
+    <br>
+    <br>
+    <p>Cách 2 sử dụng lồng querySelectorAll</p>
+    <div id="parent2">
+        Đây là thành phần cha 2
+        <div class="child2">Đây là thành phần con 1 của cha 2</div>
+        <div class="child2">Đây là thành phần con 2 của cha 2</div>
+    </div>
+    <script type="text/JavaScript">
+        var parentElement2 = document.querySelectorAll("#parent2 .child2");
+        //Lấy ra nội dung của thẻ HTML con thứ 2
+        var content5= parentElement2[1].innerHTML;
+        alert(content5);
+    </script>
+    <br>
+    <br>
+    <br>
+    <p>Hàm confirm</p>
+    <script type="text/JavaScript">
+        var userResponse = confirm("Bạn có muốn tiếp tục không?");
+        if (userResponse == true) {
+            alert("Bạn đã chọn Tiếp tục");
+        } else {
+            alert("Bạn đã chọn Hủy bỏ");
+        }
+    </script>
+</body>
+</html>

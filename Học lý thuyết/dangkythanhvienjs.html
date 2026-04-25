@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form đăng ký thành viên </title>
+</head>
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to bottom right, #ffffff, #7bd7fe);
+        height: 100vh;
+        padding: 20px;
+    }
+    .container {
+        width: 400px;
+        height: 650px;
+        margin: 100px auto;
+        border-radius: 20px;
+        border: 1px solid black;
+        padding: 30px;
+        margin-left: auto;
+        background-color: white;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        
+    }
+    label{
+        display: block;
+        font: bold 16px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        text-align: left;
+        margin-top: 10px;
+        margin-bottom: 5px;
+    }
+    input[type="text"], input[type="password"], input[type="email"], select, input[type="date"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 05px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+    button {
+        width: 30%;
+        padding: 10px;
+        margin-top: 20px;
+        background-color: #4610b4;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+</style>
+<body>
+    <div class="container">
+        <h1 style="text-align: center; color: rgb(88, 88, 197); font-size: 25px; padding: 1px;">ĐĂNG KÝ THÀNH VIÊN</h1>
+        <form id="Form">
+            <label>Họ và tên*</label>
+            <input type="text" name="fullname" id="txtten" required>
+            <label >Giới tính</label>
+            <select name="gender" id="gender" >
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Khác">Khác</option>
+            </select>
+            <label >Ngày sinh</label>
+            <input type="date" name="birthdate">
+            <label >Email*</label>
+            <input id="txtemail" type="email" name="email" required>
+            <label >Tên đăng nhập*</label>
+            <input id="txttendn" type="text" name="username" required>
+            <label >Mật khẩu*</label>
+            <input id="txtpass" type="password" name="password" required>
+            <label >Xác nhận mật khẩu*</label>
+            <input id="txtconfirmpass" type="password" name="confirmpassword" required>
+            <button type="submit" style="margin-left: 80px;" onclick="return checkform()">Đăng ký</button>
+            <button type="reset" style="margin-left: 10px;">Bỏ qua</button>
+        </form>
+    </div>
+
+</body>
+    <script>
+        function validateForm() {
+            var password = document.forms["Form"]["password"].value;
+            var confirmPassword = document.forms["Form"]["confirmpassword"].value;
+            if (password != confirmPassword) {
+                alert("Mật khẩu và xác nhận mật khẩu không khớp.");
+                return false;
+            }
+            else {
+                alert("Đăng ký thành công!");
+                return true;
+            }
+        }
+        function resetForm() {
+            document.forms["Form"].reset();
+        }
+        function checkform() {
+            if(txtten.value==""){
+                alert("Bạn chưa nhập họ và tên");
+                txtten.focus();
+                return false;
+            }
+            if(txtemail.value=="" || txtemail.value.indexOf("@")<0){
+                alert("Bạn chưa nhập email");
+                txtemail.focus();
+                return false;
+            }
+            if(txttendn.value==""){
+                alert("Bạn chưa nhập tên đăng nhập");
+                txttendn.focus();
+                return false;
+
+            }
+            if(txtpass.value==""){
+                alert("Bạn chưa nhập mật khẩu");
+                txtpass.focus();
+                return false;
+
+            }
+            if(txtconfirmpass.value==""){
+                alert("Bạn chưa xác nhận mật khẩu");
+                txtconfirmpass.focus();
+                return false;
+
+            }
+            else{
+                return validateForm();
+            }
+        }
+    </script>
+</html>
+

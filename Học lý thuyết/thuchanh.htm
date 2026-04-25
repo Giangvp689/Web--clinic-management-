@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính toán</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        text-align: center;
+        background-color: #f4f4f4;
+    }
+    </style>
+</head>
+<body>
+    <h1>Biểu thức tính toán cơ bản</h1>
+    <form action="">
+        <table>
+            <tr>
+                <td>Nhập số 1:</td>
+                <td><input type="number" name="so1" id="so1"></td>
+             </tr>
+            <tr>
+                <td>Nhập số 2:</td>
+                <td><input type="number" name="so2" id="so2"></td>
+            </tr>
+            <tr>
+                <td>Chọn phép tính:</td>
+                <td>
+                    <input type="radio" name="pheptinh" value="+" onclick="tinhToan()"> Cộng
+                    <input type="radio" name="pheptinh" value="-" onclick="tinhToan()"> Trừ
+                    <input type="radio" name="pheptinh" value="*" onclick="tinhToan()"> Nhân
+                    <input type="radio" name="pheptinh" value="/" onclick="tinhToan()"> Chia
+                </td>
+            </tr>
+            <tr>
+                <td>Kết quả:</td>
+                <td><input type="text" name="ketqua" id="ketqua" readonly style="border: none;"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+<script>
+    function tinhToan() {
+        var so1 = parseFloat(document.getElementById("so1").value);
+        var so2 = parseFloat(document.getElementById("so2").value);
+        var pheptinhElements = document.getElementsByName("pheptinh");
+        var pheptinh;
+        for (var i = 0; i < pheptinhElements.length; i++) {
+            if (pheptinhElements[i].checked) {
+                pheptinh = pheptinhElements[i].value;
+                break;
+            }
+        }
+        var ketqua;
+
+        switch (pheptinh) {
+            case "+":
+                ketqua = so1 + so2;
+                break;
+            case "-":
+                ketqua = so1 - so2;
+                break;
+            case "*":
+                ketqua = so1 * so2;
+                break;
+            case "/":
+                if (so2 !== 0) {
+                    ketqua = so1 / so2;
+                } else {
+                    alert("Không thể chia cho 0!");
+                    return;
+                }
+                break;
+            default:
+                alert("Vui lòng chọn phép tính!");
+                return;
+        }
+
+        document.getElementById("ketqua").value = ketqua;
+    }
+</script>
+</html>

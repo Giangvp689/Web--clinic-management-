@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính toán </title>
+</head>
+<body>
+    
+    <h2>PHÉP TÍNH TRÊN HAI SỐ</h2>
+    <form name="frm1" onsubmit="return tinhToan()">
+        <table>
+            <tr>
+                <td>Số thứ nhất:</td>
+                <td><input type="number" name="so1" required></td>
+            </tr>
+            <tr>
+                <td>Số thứ hai:</td>
+                <td><input type="number" name="so2" required></td>
+            </tr>
+            <tr>
+                <td>Phép toán:</td>
+                <td>
+                    <input onclick="tinhToan()" type="radio" name="pheptinh" value="+"> Cộng
+                    <input onclick="tinhToan()" type="radio" name="pheptinh" value="-"> Trừ
+                    <input onclick="tinhToan()" type="radio" name="pheptinh" value="*"> Nhân
+                    <input onclick="tinhToan()" type="radio" name="pheptinh" value="/"> Chia
+                </td>
+            </tr>
+            <tr>
+                <td>Kết quả:</td>
+                <td><input type="text" name="ketqua" style="border: none;" readonly></td>
+            </tr>
+        </table>
+    </form>
+
+    <script>
+        function tinhToan() {
+            var so1 = parseFloat(document.frm1.so1.value);
+            var so2 = parseFloat(document.frm1.so2.value);
+            var pheptinh = document.frm1.pheptinh.value;
+            var ketqua;
+
+            switch (pheptinh) {
+                case "+":
+                    ketqua = so1 + so2;
+                    break;
+                case "-":
+                    ketqua = so1 - so2;
+                    break;
+                case "*":
+                    ketqua = so1 * so2;
+                    break;
+                case "/":
+                    if (so2 !== 0) {
+                        ketqua = so1 / so2;
+                    } else {
+                        alert("Không thể chia cho 0!");
+                        return false;
+                    }
+                    break;
+                default:
+                    alert("Phép tính không hợp lệ!");
+                    return false;
+            }
+
+            document.frm1.ketqua.value = ketqua;
+            return false; 
+        }
+    </script>
+
+</body>
+</html>

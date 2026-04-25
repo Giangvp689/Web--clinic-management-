@@ -1,0 +1,68 @@
+h2
+{
+	font-family: sans-serif; /*chọn kiểu font*/
+	background-color: green;
+	color: black;
+	word-spacing: 20px; /*khoảng trống giữa các từ*/
+	text-transform: lowercase; /*chuyển toàn bộ văn bản thành chữ thường*/
+	font-size: 50px;
+
+
+}
+/*header*/
+.top1 {
+	width: 100%;
+	background-color: black;
+	height: 30px;
+}
+.top2 {
+	width: 100%;
+	height: 120px;
+}
+.top3 {
+	width: 100%;
+	background-color: #EEEEEE;
+	height: 50px;
+}
+/*Body*/
+.container {
+	width: 1200px;
+	margin: 0 auto;
+}
+
+.box2 {
+	width: 48%;
+	float: left;
+	margin-top: 10px;
+}
+
+.margin_r2 {
+	margin-right: 4%;
+}
+
+.container {
+	width: 1200px;
+	margin: 0 auto;
+    display: flex;
+}
+.box
+{
+	width: 32%;
+	float: left;
+	/*margin-top: 5px;*/
+}
+.margin_r {
+	margin-right: 2%;
+}
+.box1
+{
+	width: 58%;
+	float: left;
+	/*margin-top: 5px;*/
+}
+.box2
+{
+	width: 40%;
+	float: left;
+	/*margin-top: 5px;*/
+}
