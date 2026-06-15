@@ -237,7 +237,7 @@ function openModal(){
 function closeModal(){
     document.getElementById('modal').classList.remove('show');
 }
-</script>
+</script> //hoahap
 
 </body>
 <?php if (isset($_GET['status'])): ?>
